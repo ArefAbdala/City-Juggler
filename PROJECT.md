@@ -61,6 +61,13 @@ npm run check-links   # pings each airline deep link; run occasionally, needs in
 
 Airline sites often block automated requests or change their URL formats. `check-links` flags links that look broken; confirm them in a browser and update the builder in `js/lib.js` (`AIRLINES`).
 
+### Continuous integration
+
+`.github/workflows/test.yml` runs `npm test` on Node 22 for every push to `main` and every pull request; a failing test marks the run red. Two checks stay manual:
+
+- `npm run check-links` fetches each airline's site, so it needs the internet and its results vary with what airlines block; it is not run in CI.
+- `npm run build-pages` writes today's date into each route page (`dateModified`) and `sitemap.xml` (`<lastmod>`), so a CI check that the committed pages are current would fail every day the date changes. Re-run it yourself after data changes (see **Stopover route guides** under Deployment).
+
 ### Check every change on mobile
 
 All changes to files must be checked in the mobile version as well as on desktop. Before committing, open the page at phone width (e.g. 375px wide, using your browser's device toolbar or a real phone) and confirm that:
@@ -110,6 +117,7 @@ This is a static site. Deploy to any static host:
 | `js/airports.js` | 524 airports with IATA codes, names, cities, countries, lat/lon |
 | `js/hubs.js` | 110 major hub airports with region tags, used for stop suggestions |
 | `tests/lib.test.js` | Unit tests (`npm test`) |
+| `.github/workflows/test.yml` | CI: runs `npm test` on Node 22 for pushes to `main` and pull requests |
 | `scripts/check-links.js` | Airline deep-link checker (`npm run check-links`) |
 | `screenshot.png` | UI screenshot |
 
